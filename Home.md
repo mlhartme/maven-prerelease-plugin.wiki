@@ -10,6 +10,7 @@ Limitations
 * no site generation
 * svn-only
 * tag and next development version not queried interactively
+* Java 7 only
 
 Release Plugin and Pre-Release plugin can be used interchangingly: some users may prefer to stick to the offical release plugin, others may switch to the Pre-Release plugin.
 
