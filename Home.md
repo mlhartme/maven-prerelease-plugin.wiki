@@ -1,6 +1,8 @@
 # Prerelease Plugin
 
-is an alternative to Maven's Release Plugin. It aims for
+## Overview
+
+The Prerelease Plugin is an alternative to Maven's Release Plugin. It aims for
 * improved performance
 * improved robustness
 * support for continuous delivery
@@ -43,6 +45,8 @@ Instead of the create goal, you can use `prerelease:update`, which creates the p
 
 Finally, you cam create a release in one single step: `prerelease:update-promote`.
 
-## Notes
+## Implementation
 
-The plugin invokes `svn` and `mvn` command-line tools, you need them in your path.
+A prerelease is basically created by running "mvn install", it's promoted by running the remaining plugins for the "deploy phase. The plugin calls Maven directly in Java, not as a separate process. A MavenExecutionListener is used record the necessary state after the "install" step. This state (which is currently the list of artifacts attached to the projects, and the Project properties defined by other plugins (like build numbers)) is used for prerelease:promote to resume the build after the install step and run only the deploy goal.
+
+The plugin invokes `svn` command-line tools, you need it in your path.
