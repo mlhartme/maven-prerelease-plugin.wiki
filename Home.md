@@ -16,9 +16,18 @@ Release Plugin and Prerelease plugin can be used interchangingly: some users may
 
 TODO [[http://ivar.pustemanager64.schlund.de/webdav/sites/wsd/com.oneandone.devel.maven.plugins/prerelease/plugin-info.html][Goals]]
 
+## Quickstart
+
+To create a release:
+
+   * enter your project directory
+   * run `mvn net.oneandone.maven.plugins:prerelease:update-promote`.
+
+The resulting release is similar to `mvn -B release:prepare release:perform`.
+
 ## Prerelease
 
-A prerelease is a directory on your local disk, usually in =~/.m2/prereleases=. It contains
+A prerelease is a directory on your local disk, usually in `~/.m2/prereleases`. It contains
 
    * an uncommitted tag
    * a local repository containing the artifacts that comprise this prerelease.
