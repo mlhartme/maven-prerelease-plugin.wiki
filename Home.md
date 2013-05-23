@@ -16,7 +16,7 @@ Limitations
 
 Release Plugin and Prerelease plugin can be used interchangingly: some users may prefer to stick to the offical release plugin, others may switch to the Prerelease plugin.
 
-[Maven Site](http://mlhartme.github.io/maven-prerelease-plugin/)
+[Maven Site](http://mlhartme.github.io/maven-prerelease-plugin/prerelease/plugin-info.html)
 
 ## Quickstart
 
