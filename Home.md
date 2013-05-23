@@ -16,7 +16,7 @@ Limitations
 
 Release Plugin and Prerelease plugin can be used interchangingly: some users may prefer to stick to the offical release plugin, others may switch to the Prerelease plugin.
 
-TODO [[http://ivar.pustemanager64.schlund.de/webdav/sites/wsd/com.oneandone.devel.maven.plugins/prerelease/plugin-info.html][Goals]]
+[Maven Site](http://mlhartme.github.io/maven-prerelease-plugin/)
 
 ## Quickstart
 
