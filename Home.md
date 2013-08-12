@@ -50,3 +50,11 @@ Finally, you cam create a release in one single step: `prerelease:update-promote
 A prerelease is basically created by running "mvn install", it's promoted by running the remaining plugins for the "deploy phase. The plugin calls Maven directly in Java, not as a separate process. A MavenExecutionListener is used record the necessary state after the "install" step. This state (which is currently the list of artifacts attached to the projects, and the Project properties defined by other plugins (like build numbers)) is used for prerelease:promote to resume the build after the install step and run only the deploy goal.
 
 The plugin invokes `svn` command-line tools, you need it in your path.
+
+## Jenkins Ram disk support
+
+If you keep you Jenkins jobs and your .m2 directory in a ram disk, your prereleases will also end up in this ramdisk (because the default location is "${settings.localRepository}/../prereleases"). This consumes quite a lot of disk space, especially if you keep more than 1 prerelease.
+
+With "-Dprerelease.storages=/path/to/ramdisk/prereleases,/path/to/harddisk/prereleases" you can define a primary and secondary storage for prereleases. New prereleases will be created in primary storage. Later, as a separate job in your Jenkins, you run "prerelease:swap". This will move all prereleases to secondary storage. This will slightly slow down releases when the reprerelease is loaded from hard disk. But if there is not prerelease yet, it's as fast as before.
+
+
