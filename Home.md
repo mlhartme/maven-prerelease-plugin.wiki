@@ -3,9 +3,9 @@
 ## Overview
 
 The Prerelease Plugin is an alternative to Maven's Release Plugin. It aims for
-* improved performance
-* improved robustness
-* support for continuous delivery
+* improved performance: build you project once, not twice
+* improved robustness: roll back automatically if a release fails
+* support for continuous delivery: test snapshots, and promote them to releases.
 
 Limitations
 * no multi-modules
